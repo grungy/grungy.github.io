@@ -113,14 +113,6 @@ const education = [
   },
 ];
 
-const patents = [
-  'Generative Artificial Intelligence (AI) for Digital Engineering. Patent Pending.',
-  'Machine Learning Engine for Workflow Enhancement in Digital Engineering. Patent Pending.',
-];
-
-const hobbies =
-  'Rock climbing, running, ballroom dancing, foreign languages, mountaineering, Linux, hobbyist car mechanic.';
-
 function App() {
   // Refs for hero elements
   const profileRef = useRef<HTMLImageElement>(null);
@@ -282,7 +274,6 @@ function App() {
         <hr />
         {/* Timeline/History */}
         <div className="container history-section">
-          <h2 style={{ fontSize: '1.3rem', color: '#0074d9', margin: '32px 0 20px 0' }}>Experience</h2>
           {history.map((item, i) => (
             <div className="entry-row" key={i}>
               <div className="entry-years">{item.years}</div>
@@ -317,20 +308,6 @@ function App() {
               </div>
             </div>
           ))}
-        </div>
-        {/* Patents Section */}
-        <div className="container history-section">
-          <h2 style={{ fontSize: '1.3rem', color: '#0074d9', margin: '32px 0 20px 0' }}>Patents</h2>
-          <ul className="entry-detail">
-            {patents.map((p, i) => (
-              <li key={i}>{p}</li>
-            ))}
-          </ul>
-        </div>
-        {/* Hobbies Section */}
-        <div className="container history-section">
-          <h2 style={{ fontSize: '1.3rem', color: '#0074d9', margin: '32px 0 20px 0' }}>Hobbies</h2>
-          <p style={{ lineHeight: 1.6 }}>{hobbies}</p>
         </div>
       </div>
       {/* Footer */}
