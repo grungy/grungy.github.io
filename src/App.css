@@ -107,37 +107,28 @@ hr {
   z-index: 2;
   position: relative;
 }
-.entry-dot::before {
+/* Continuous timeline rail.
+   Drawn on the row (not the dot) so it spans the row's full, variable height
+   and bridges the 24px .entry-row gap. 118px / 12px are the dot's measured
+   centre (Bootstrap's reset puts the dot in border-box, so it is 16px wide). */
+.entry-row::before {
   content: '';
   position: absolute;
-  left: 50%;
-  bottom: 100%;
+  left: 118px;
+  top: 0;
+  bottom: -24px;
   width: 3px;
-  height: 18px;
   background: #e0e4e8;
   transform: translateX(-50%);
-  z-index: 1;
-  display: block;
-  margin-bottom: 6px;
+  z-index: 0;
 }
-.entry-dot::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  width: 3px;
-  height: 18px;
-  background: #e0e4e8;
-  transform: translateX(-50%);
-  z-index: 1;
-  display: block;
-  margin-top: 6px;
+/* First rail starts at the dot's centre, last one stops there. */
+.entry-row:first-child::before {
+  top: 12px;
 }
-.entry-row:first-child .entry-dot::before {
-  display: none;
-}
-.entry-row:last-child .entry-dot::after {
-  display: none;
+.entry-row:last-child::before {
+  bottom: auto;
+  height: 12px;
 }
 .entry-years {
   width: 110px;
