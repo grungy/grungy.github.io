@@ -14,7 +14,7 @@ type Social = {
 
 const socials: Social[] = [
   { href: 'https://github.com/grungy', icon: FaGithub, label: 'GitHub' },
-  { href: 'https://www.linkedin.com/in/joshmarks/', icon: FaLinkedin, label: 'LinkedIn' },
+  { href: 'https://www.linkedin.com/in/joshua-adam-marks/', icon: FaLinkedin, label: 'LinkedIn' },
   { href: 'https://joshmarks.substack.com', icon: FaEye, label: 'Substack' },
   { href: 'mailto:jmarks@udel.edu', icon: FaEnvelope, label: 'Email' },
 ];
@@ -322,7 +322,7 @@ function App() {
       }}>
         <div style={{ marginBottom: '0.5rem' }}>
           <a href="https://github.com/grungy" target="_blank" rel="noopener noreferrer" style={{ margin: '0 0.7rem', color: 'inherit', textDecoration: 'none', fontSize: '1.3em' }} title="GitHub">💻</a>
-          <a href="https://www.linkedin.com/in/joshmarks/" target="_blank" rel="noopener noreferrer" style={{ margin: '0 0.7rem', color: 'inherit', textDecoration: 'none', fontSize: '1.3em' }} title="LinkedIn">👔</a>
+          <a href="https://www.linkedin.com/in/joshua-adam-marks/" target="_blank" rel="noopener noreferrer" style={{ margin: '0 0.7rem', color: 'inherit', textDecoration: 'none', fontSize: '1.3em' }} title="LinkedIn">👔</a>
           <a href="https://joshmarks.substack.com" target="_blank" rel="noopener noreferrer" style={{ margin: '0 0.7rem', color: 'inherit', textDecoration: 'none', fontSize: '1.3em' }} title="Substack">👀</a>
           <a href="mailto:jmarks@udel.edu" style={{ margin: '0 0.7rem', color: 'inherit', textDecoration: 'none', fontSize: '1.3em' }} title="Email">✉️</a>
         </div>
