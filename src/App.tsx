@@ -22,37 +22,6 @@ const socials: Social[] = [
 const tagline =
   'Research Scientist / ML Systems Engineer — AI for Chip Design, VLSI/ASIC Systems, Efficient ML, Hardware/Software Co-Design';
 
-const summary = [
-  'Research scientist and ML systems engineer focused on reliable and efficient model behavior under deployment uncertainty. Experienced in fine-tuning vision-language models, building calibration and evaluation pipelines, generating synthetic training data, improving model routing, and shipping production ML infrastructure. Prior background in embedded systems, GPU/OpenCL, firmware, and hardware/software co-design; currently contributing to open-source efficient-training research through Sutro Group.',
-  'Target roles: research engineer or applied research scientist in model evaluations, multimodal reliability, post-training, AI safety, efficient training, or ML systems.',
-];
-
-const skills = [
-  {
-    label: 'ML / Research',
-    items:
-      'PyTorch, transformers, vision-language models, SigLIP/CLIP-style encoders, metric learning, calibration, open-set recognition, selective prediction, synthetic data generation, model evaluation, GNNs, CNNs',
-  },
-  {
-    label: 'Efficient ML / Systems',
-    items:
-      'C++, CUDA/OpenCL, GPU performance, embedded inference, hardware/software co-design, training and inference optimization, profiling, deployment-constrained model design',
-  },
-  {
-    label: 'Programming',
-    items: 'Python, C/C++, Go, SQL',
-  },
-  {
-    label: 'Infrastructure',
-    items: 'AWS, Kubernetes, Docker, Terraform, Helm, Redis, Postgres, FastAPI, Git',
-  },
-  {
-    label: 'Experimentation',
-    items:
-      'Pandas, NumPy, scikit-learn, pytest, reliability diagrams, risk-coverage curves, evaluation pipelines, technical design documentation',
-  },
-];
-
 const history = [
   {
     years: 'Jul 2025–Present',
@@ -311,24 +280,6 @@ function App() {
           </div>
         </div> */}
         <hr />
-        {/* Summary */}
-        <div className="container history-section">
-          <h2 style={{ fontSize: '1.3rem', color: '#0074d9', margin: '32px 0 20px 0' }}>Summary</h2>
-          {summary.map((p, i) => (
-            <p key={i} style={{ lineHeight: 1.6, margin: '0 0 1rem 0' }}>{p}</p>
-          ))}
-        </div>
-        {/* Technical Skills */}
-        <div className="container history-section">
-          <h2 style={{ fontSize: '1.3rem', color: '#0074d9', margin: '32px 0 20px 0' }}>Technical Skills</h2>
-          <ul className="entry-detail" style={{ listStyle: 'none', paddingLeft: 0 }}>
-            {skills.map((s, i) => (
-              <li key={i} style={{ marginBottom: '0.75rem', lineHeight: 1.6 }}>
-                <strong>{s.label}:</strong> {s.items}
-              </li>
-            ))}
-          </ul>
-        </div>
         {/* Timeline/History */}
         <div className="container history-section">
           <h2 style={{ fontSize: '1.3rem', color: '#0074d9', margin: '32px 0 20px 0' }}>Experience</h2>
