@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { FaTwitter, FaGithub, FaLinkedin, FaEye, FaBlog } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEye, FaEnvelope } from 'react-icons/fa';
 import { IconType } from 'react-icons';
 import './App.css';
 import SnakeBackground from './SnakeBackground';
@@ -13,77 +13,117 @@ type Social = {
 };
 
 const socials: Social[] = [
-  { href: 'https://twitter.com/', icon: FaTwitter, label: 'Twitter' },
-  { href: 'https://github.com/', icon: FaGithub, label: 'GitHub' },
+  { href: 'https://github.com/grungy', icon: FaGithub, label: 'GitHub' },
   { href: 'https://www.linkedin.com/in/joshmarks/', icon: FaLinkedin, label: 'LinkedIn' },
   { href: 'https://joshmarks.substack.com', icon: FaEye, label: 'Substack' },
-  { href: 'https://yourblog.com', icon: FaBlog, label: 'Blog' },
+  { href: 'mailto:jmarks@udel.edu', icon: FaEnvelope, label: 'Email' },
+];
+
+const tagline =
+  'Research Scientist / ML Systems Engineer — AI for Chip Design, VLSI/ASIC Systems, Efficient ML, Hardware/Software Co-Design';
+
+const summary = [
+  'Research scientist and ML systems engineer focused on reliable and efficient model behavior under deployment uncertainty. Experienced in fine-tuning vision-language models, building calibration and evaluation pipelines, generating synthetic training data, improving model routing, and shipping production ML infrastructure. Prior background in embedded systems, GPU/OpenCL, firmware, and hardware/software co-design; currently contributing to open-source efficient-training research through Sutro Group.',
+  'Target roles: research engineer or applied research scientist in model evaluations, multimodal reliability, post-training, AI safety, efficient training, or ML systems.',
+];
+
+const skills = [
+  {
+    label: 'ML / Research',
+    items:
+      'PyTorch, transformers, vision-language models, SigLIP/CLIP-style encoders, metric learning, calibration, open-set recognition, selective prediction, synthetic data generation, model evaluation, GNNs, CNNs',
+  },
+  {
+    label: 'Efficient ML / Systems',
+    items:
+      'C++, CUDA/OpenCL, GPU performance, embedded inference, hardware/software co-design, training and inference optimization, profiling, deployment-constrained model design',
+  },
+  {
+    label: 'Programming',
+    items: 'Python, C/C++, Go, SQL',
+  },
+  {
+    label: 'Infrastructure',
+    items: 'AWS, Kubernetes, Docker, Terraform, Helm, Redis, Postgres, FastAPI, Git',
+  },
+  {
+    label: 'Experimentation',
+    items:
+      'Pandas, NumPy, scikit-learn, pytest, reliability diagrams, risk-coverage curves, evaluation pipelines, technical design documentation',
+  },
 ];
 
 const history = [
   {
-    years: '2025–Present',
-    title: 'Principal AI Engineer',
+    years: 'Jul 2025–Present',
+    title: 'Research Scientist',
+    org: 'Syntiant',
+    desc: [
+      'Fine-tuned SigLIP2-based image encoders with metric-learning objectives for open-world object recognition, improving embedding quality for automated object recognition under deployment uncertainty.',
+      'Designing calibration and evaluation tooling for similarity-based classifiers, measuring reliability, selective prediction, unknown-class rejection, and distribution-shift behavior.',
+      'Developed modular Python/PyTorch training infrastructure for complex dataset management, reproducible experiments, unit-tested training workflows, and technical design documentation.',
+      'Engineered core components of a proprietary C++ training framework and inference runtime, enabling portable model execution across heterogeneous hardware targets.',
+      'Partnered with research and engineering stakeholders to convert ambiguous model-reliability problems into measurable evaluation plans and deployable system improvements.',
+    ],
+  },
+  {
+    years: 'Jan 2025–Jul 2025',
+    title: 'Principal AI Engineer (contract)',
     org: 'InFactory',
     desc: [
-      'Research Experience: Investigating and Aligning LLM Reasoning for Structured Language Generation',
-      'Investigated the limits of LLM procedural generation, demonstrating that direct natural language to stateful DSL translation is a brittle task. Pivoted to a query classification task, which improved baseline model accuracy from <10% to >60%, and validated a modular, multi-expert architecture that decouples high-level reasoning from low-level syntactic generation for a more robust and reliable system.',
-      'Pioneered a method for programmatic "question-space exploration" by developing a data-to-question pipeline that automatically generates a diverse corpus of analytical queries. This work established the foundation for systematically evaluating the analytical capabilities of language models.',
-      'Developed a formal framework of Generalized Analytic Functions (GAFs) to define the semantic space of core business intelligence patterns (e.g., ranking, intersection). Leveraged this framework to ensure that synthetically generated datasets achieved comprehensive "semantic coverage" of a system\'s analytical potential.',
-      'Developed a methodology for controlling synthetic data distribution by engineering a GPT-4.1 based generation pipeline with a "master syllabus" and quota-based curation. This process solved critical data skew issues and allowed for the targeted reinforcement of specific, complex reasoning patterns in smaller models.',
-      'Conducted a comparative analysis of model scaling and instruction-tuning (Qwen2 0.5B to 8B series), diagnosing fundamental behavioral differences between base and instruction-tuned models. Proved that for instruction-based tasks, the model\'s pre-existing alignment is a more critical factor than raw parameter count.',
-      'Investigated the impact of prompt structure on model adherence, demonstrating that structured chat formats with explicit system roles are a highly effective method for mitigating conversational leakage and enforcing strict format compliance in finetuned Instruct models.',
-      'Established a rigorous diagnostic framework for model evaluation, using per-category scoring against a "golden" test set to identify and quantify model weaknesses (e.g., pattern confusion vs. state management failures). Used these diagnostics to iteratively improve model accuracy on complex reasoning tasks through targeted data enrichment.'
-    ]
+      'Improved LLM-agent generation accuracy from <10% to >60% by fine-tuning a Qwen3 classifier for routing in a modular, multi-expert generation system.',
+      'Built a GPT-4 synthetic-data pipeline to generate diverse analytical questions from tabular schemas, bootstrapping classifier training from approximately 200 human-labeled examples.',
+      'Designed an evaluation pipeline for data-analysis agents, systematically testing generated code against tabular datasets and measuring correctness across query families.',
+      'Developed a function-generalization method that mapped user requests to reusable Polars-based DSL functions, reducing custom code generation, token cost, and API latency.',
+      'Shipped production-facing Python/FastAPI services with pytest coverage for AI-agent workflows.',
+    ],
   },
   {
     years: '2023–2025',
     title: 'Principal AI Engineer',
     org: 'Istari Digital',
     desc: [
-      '3D Mesh Generation: Developed machine learning models for 3D mesh generation and object classification, using Graph Neural Networks and transformers to deliver a prototype that addressed a high-level business need for aerospace component classification.',
-      'Federated Learning for Data Privacy: Designed methods for secure federated learning across IP boundaries, resulting in a core patent and enabling privacy-preserving machine learning solutions for clients.',
-      'Infrastructure Automation: Reduced platform deployment time from weeks to 2 hours by authoring Terraform configurations to set up subnets, routing, DNS, TLS, EC2 instances, and Kubernetes clusters.',
-      'Observability Implementation: Improved software development velocity by 30% by configuring Grafana, Loki, and OpenTelemetry for real-time logging, monitoring, and telemetry.',
-      'Fostered a Collaborative Team environment by facilitating leadership meetings and mentoring two direct reports, improving team cohesion and project delivery. Authored clear and concise design documents to drive stakeholder alignment.'
-    ]
+      'Developed ML models for 3D mesh generation and object classification using graph neural networks and transformers, including implementation of MeshGPT-style approaches for aerospace component classification.',
+      'Designed privacy-preserving federated-learning methods across intellectual-property boundaries, resulting in a core patent application.',
+      'Reduced platform deployment time from weeks to approximately 2 hours by authoring Terraform infrastructure for networking, DNS, TLS, EC2 instances, and Kubernetes clusters.',
+      'Improved software development velocity by approximately 30% by configuring Grafana, Loki, OpenTelemetry for logging, monitoring, and telemetry.',
+      'Mentored two direct reports and authored technical design documents to align research, engineering, and stakeholder teams.',
+    ],
   },
   {
     years: '2022–2022',
     title: 'Staff Electrical Engineer',
     org: 'Tesla',
     desc: [
-      'Internal Software Tools Development: Developed a Python-based internal web application (Django) for datasheet generation, providing the company with the first internal datasheets and improving communication between different teams in the powertrain organization.',
-      'Cybertruck Differential Development: Designed and tested firmware for the Cybertruck differential, enhancing component reliability and performance under extreme conditions.',
-      'System-Level Modeling: Completed System-level modeling of the Tesla Model S Plaid to perform root cause analysis and determine why the battery cables failed in the field; derived a solution that optimized among the competing safety, mechanical, electrical, and regulatory requirements.',
-      'Electromagnetic Emissions (EMC/EMI): Designed experiments to measure the electromagnetic emissions from prototypes.',
-      'Cross-Functional Leadership: Led a team to troubleshoot and resolve critical issues in the Tesla Semi-truck, saving $1M+ and meeting contractual goals for Pepsi deliveries.'
-    ]
+      'Built Python/Django internal engineering tools for datasheet generation, creating the organization’s first internal datasheets and improving technical communication across powertrain teams.',
+      'Designed and tested firmware for Cybertruck differential systems under reliability and deployment constraints.',
+      'Performed system-level modeling of Tesla Model S Plaid systems to root-cause field battery-cable failures and identify solution balancing safety, mechanical, electrical, and regulatory requirements.',
+      'Led cross-functional debugging of critical Tesla Semi issues, saving $1M+ and supporting contractual delivery goals.',
+    ],
   },
   {
     years: '2019–2022',
-    title: 'Senior Software Engineer',
+    title: 'Digital Service Expert',
     org: 'Defense Digital Service',
     desc: [
-      'IPv4 Router Classification: Collaborated with cross-functional teams to design an innovative process for anomaly detection in routers, effectively communicating findings to technical and non-technical stakeholders.',
-      'Afghanistan Refugee Visa Processing Web Application: Developed a backend using FastAPI and AWS infrastructure to enable the safe evacuation of more refugees from Afghanistan for the State Department.',
-      'Golang Command and Control Framework: Wrote a Command and Control framework in Golang to control distributed RF sensors in the field with high-security requirements.',
-      'Signal Processing: Performed signal processing on sensor data to detect and alert about certain signals.',
-      'Hardware and Firmware Design: Designed and manufactured an RF sensor product at scale (circuit design, Printed Circuit Board design, firmware, design for manufacturing, environmental testing)'
-    ]
+      'Developed a Golang command-and-control framework for distributed RF sensors operating under high-security requirements.',
+      'Performed signal processing on sensor data to detect and alert on signals of interest.',
+      'Designed and manufactured an RF sensor product at scale, spanning circuit design, PCB design, firmware, design for manufacturing, and environmental testing.',
+    ],
   },
   {
     years: '2011–2019',
     title: 'Principal Engineer',
     org: 'Chip Design Systems',
     desc: [
-      'Designed and built a computer vision platform that simulated camera inputs and hardware outputs to enable faster local development of computer vision algorithms.',
-      'Performed data analysis on large, multi-dimensional data sets to characterize image aggressors, optimize performance, and debug an Infrared LED micro-display.',
-      'Designed and built Python and OpenCL (GPU) code for real-time per-pixel Non-Uniformity Correction algorithms at a 1KHz frame rate.',
-      'Designed and built a ”Test as code” infrastructure that enabled an experiment to be run from a Python file to enable accurate reproducibility and easier documentation of experiments.',
-      'Designed and built a statistical classifier for pixel quality.'
-    ]
-  }
+      'Designed custom ASIC circuits for IRLED display and infrared scene-projection systems, including transistor-level design, pixel-cell development, and full-custom layout in 0.5 µm CMOS process.',
+      'Developed and characterized CMOS Read-In Integrated Circuit (RIIC) pixel architectures for high-resolution IRLED displays, including current-drive pixel circuitry, X-Y addressing, pixel-write timing, and wafer-level validation.',
+      'Performed substantial analog/mixed-signal layout and circuit implementation for display-driver and RIIC-related systems, bridging transistor-level design, pixel-array behavior, firmware control, and electro-optical system performance.',
+      'Validated RIIC and pixel-cell behavior through wafer-level measurements, strong / weak drive transistor I-V sweeps, bad-pixel mapping, yield analysis, and debugging of power, leakage, and standby-current failure modes.',
+      'Built SPICE and signal-integrity models for high-speed analog drive electronics, including DAC buffering, capacitive RIIC loads, transmission-line effects, and settling-time / rise-time constraints.',
+      'Implemented Python and OpenCL GPU pipelines for real-time per-pixel non-uniformity correction and image-quality analysis, connecting ASIC/display characterization with hardware-accelerated imaging software.',
+    ],
+  },
 ];
 
 const education = [
@@ -93,34 +133,24 @@ const education = [
     school: 'University of Delaware',
     desc: [
       'Ph.D. Dissertation: Abutted IRLED Infrared Scene Projector Design and Characterization',
-      'Focus Area: Electro-optics and Embedded Systems.'
-    ]
+      'Focus Area: Electro-optics and Embedded Systems.',
+    ],
   },
   {
     years: '2007–2011',
     degree: 'Bachelor of Electrical Engineering B.E.E.',
     school: 'University of Delaware',
-    desc: []
-  }
+    desc: [],
+  },
 ];
 
-const featured = [
-  {
-    href: 'https://www.youtube.com/',
-    img: 'https://img.youtube.com/vi/7xTGNNLPyMI/0.jpg',
-    desc: 'Deep Dive into LLMs',
-  },
-  {
-    href: 'https://www.youtube.com/',
-    img: 'https://img.youtube.com/vi/EWvNQjAaOHw/0.jpg',
-    desc: 'How I use LLMs',
-  },
-  {
-    href: 'https://www.youtube.com/',
-    img: 'https://img.youtube.com/vi/zjkBMFhNj_g/0.jpg',
-    desc: 'Intro to Large Language Models',
-  },
+const patents = [
+  'Generative Artificial Intelligence (AI) for Digital Engineering. Patent Pending.',
+  'Machine Learning Engine for Workflow Enhancement in Digital Engineering. Patent Pending.',
 ];
+
+const hobbies =
+  'Rock climbing, running, ballroom dancing, foreign languages, mountaineering, Linux, hobbyist car mechanic.';
 
 function App() {
   // Refs for hero elements
@@ -242,8 +272,8 @@ function App() {
           <h1 ref={nameRef} style={{ fontSize: '2.7rem', fontWeight: 700, margin: 0, color: '#4242fa', letterSpacing: '-1px' }}>
             Josh Marks
           </h1>
-          <h2 ref={subtitleRef} style={{ fontSize: '1.3rem', fontWeight: 400, color: '#6c7693', margin: '0.7rem 0 1.2rem 0' }}>
-            I like to build and test Machine Learning models optimized for hardware 🧠🤖💡
+          <h2 ref={subtitleRef} style={{ fontSize: '1.15rem', fontWeight: 400, color: '#6c7693', margin: '0.7rem auto 1.2rem auto', maxWidth: 760, lineHeight: 1.5 }}>
+            {tagline}
           </h2>
           <div
             ref={socialsRef}
@@ -281,8 +311,27 @@ function App() {
           </div>
         </div> */}
         <hr />
+        {/* Summary */}
+        <div className="container history-section">
+          <h2 style={{ fontSize: '1.3rem', color: '#0074d9', margin: '32px 0 20px 0' }}>Summary</h2>
+          {summary.map((p, i) => (
+            <p key={i} style={{ lineHeight: 1.6, margin: '0 0 1rem 0' }}>{p}</p>
+          ))}
+        </div>
+        {/* Technical Skills */}
+        <div className="container history-section">
+          <h2 style={{ fontSize: '1.3rem', color: '#0074d9', margin: '32px 0 20px 0' }}>Technical Skills</h2>
+          <ul className="entry-detail" style={{ listStyle: 'none', paddingLeft: 0 }}>
+            {skills.map((s, i) => (
+              <li key={i} style={{ marginBottom: '0.75rem', lineHeight: 1.6 }}>
+                <strong>{s.label}:</strong> {s.items}
+              </li>
+            ))}
+          </ul>
+        </div>
         {/* Timeline/History */}
         <div className="container history-section">
+          <h2 style={{ fontSize: '1.3rem', color: '#0074d9', margin: '32px 0 20px 0' }}>Experience</h2>
           {history.map((item, i) => (
             <div className="entry-row" key={i}>
               <div className="entry-years">{item.years}</div>
@@ -318,6 +367,20 @@ function App() {
             </div>
           ))}
         </div>
+        {/* Patents Section */}
+        <div className="container history-section">
+          <h2 style={{ fontSize: '1.3rem', color: '#0074d9', margin: '32px 0 20px 0' }}>Patents</h2>
+          <ul className="entry-detail">
+            {patents.map((p, i) => (
+              <li key={i}>{p}</li>
+            ))}
+          </ul>
+        </div>
+        {/* Hobbies Section */}
+        <div className="container history-section">
+          <h2 style={{ fontSize: '1.3rem', color: '#0074d9', margin: '32px 0 20px 0' }}>Hobbies</h2>
+          <p style={{ lineHeight: 1.6 }}>{hobbies}</p>
+        </div>
       </div>
       {/* Footer */}
       <footer style={{
@@ -330,10 +393,10 @@ function App() {
         color: 'var(--color-muted, #6c7693)',
       }}>
         <div style={{ marginBottom: '0.5rem' }}>
-          <a href="https://github.com/joshmarks" target="_blank" rel="noopener noreferrer" style={{ margin: '0 0.7rem', color: 'inherit', textDecoration: 'none', fontSize: '1.3em' }} title="GitHub">💻</a>
+          <a href="https://github.com/grungy" target="_blank" rel="noopener noreferrer" style={{ margin: '0 0.7rem', color: 'inherit', textDecoration: 'none', fontSize: '1.3em' }} title="GitHub">💻</a>
           <a href="https://www.linkedin.com/in/joshmarks/" target="_blank" rel="noopener noreferrer" style={{ margin: '0 0.7rem', color: 'inherit', textDecoration: 'none', fontSize: '1.3em' }} title="LinkedIn">👔</a>
-          <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" style={{ margin: '0 0.7rem', color: 'inherit', textDecoration: 'none', fontSize: '1.3em' }} title="Twitter">🐦</a>
           <a href="https://joshmarks.substack.com" target="_blank" rel="noopener noreferrer" style={{ margin: '0 0.7rem', color: 'inherit', textDecoration: 'none', fontSize: '1.3em' }} title="Substack">👀</a>
+          <a href="mailto:jmarks@udel.edu" style={{ margin: '0 0.7rem', color: 'inherit', textDecoration: 'none', fontSize: '1.3em' }} title="Email">✉️</a>
         </div>
         <div style={{ fontSize: '0.95em' }}>
           © {new Date().getFullYear()} Josh Marks. All Rights Reserved.
