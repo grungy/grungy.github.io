@@ -122,11 +122,12 @@ hr {
   transform: translateX(-50%);
   z-index: 0;
 }
-/* First rail starts at the dot's centre, last one stops there. */
-.entry-row:first-child::before {
+/* First rail starts at the dot's centre, last one stops there.
+   of-type (not child) so a leading <h2> in the section does not offset it. */
+.entry-row:first-of-type::before {
   top: 12px;
 }
-.entry-row:last-child::before {
+.entry-row:last-of-type::before {
   bottom: auto;
   height: 12px;
 }
